@@ -58,4 +58,23 @@ if(j===17){let note=document.createElement('section');note.className='sorrynote'
 if(j===18){let stars=document.createElement('div');stars.className='missingstars';stars.textContent='✦　·　✧　　·　✦';a.prepend(stars);}
 };</script><script>
 const previousLayout=show;show=function(j){previousLayout(j);if(![26,27,29].includes(j))return;const a=document.querySelector('#art'),p=a.querySelector('.photospread'),h=a.querySelector('.headline'),e=a.querySelector('.eyebrow'),s=a.querySelector('.sub');if(!p||!h||!e)return;let panel=document.createElement('section');panel.className='custommemory memory'+j;if(j===26){let top=document.createElement('header');top.innerHTML='<small>CAMPUS MEMORIES</small><b>My favourite part of uni.</b>';panel.append(top,p,e,h);if(s?.textContent)panel.append(s)}if(j===27){panel.append(e,h,p);let caption=document.createElement('div');caption.className='claycaption';caption.textContent='More little dates like this, please.';panel.append(caption);if(s?.textContent)panel.append(s)}if(j===29){let card=document.createElement('div');card.className='princesscard';let info=document.createElement('div');info.innerHTML='<small>EXCLUSIVE MEMBERSHIP</small><b>Passenger<br>Princess</b><span>GAURI</span><small>VALID FOREVER · ♡</small>';card.append(info,p);panel.append(card,h,s);let reveals=a.querySelector('.reveals');if(reveals)panel.append(reveals);e.remove()}a.prepend(panel)};
+</script><style>
+#stage .memorywall{position:absolute;inset:0;z-index:90;overflow:hidden;background:#100b19!important;animation:montageExit 2.3s both!important;pointer-events:none}
+#stage .memoryfield{position:absolute;inset:-20%!important;display:grid;grid-template-columns:repeat(10,1fr)!important;grid-template-rows:repeat(10,1fr)!important;gap:5px!important;animation:montageTravel 2.3s cubic-bezier(.22,.7,.2,1) both!important}
+#stage .memorytile{filter:brightness(.38)!important;animation:tilePulse 1.6s both!important;animation-delay:var(--delay);border-radius:2px}
+#stage .memorytile.chosen{filter:brightness(1.15)!important;animation:none!important}
+#stage .montagefocus{position:absolute;z-index:2;left:50%;top:50%;width:15%;height:12%;background-size:cover;background-position:center;box-shadow:0 0 35px #e9a8da66;animation:focusTravel 2.3s cubic-bezier(.3,.65,.15,1) both}
+@keyframes montageTravel{0%{transform:scale(.85) translate(-5%,4%)}48%{transform:scale(1.05) translate(5%,-4%)}100%{transform:scale(2.5);opacity:.1}}
+@keyframes tilePulse{0%,100%{filter:brightness(.35)}45%{filter:brightness(.95)}}
+@keyframes focusTravel{0%,25%{opacity:0;transform:translate(-50%,-50%) scale(.6)}45%{opacity:1;transform:translate(-50%,-50%) scale(1)}85%{opacity:1;transform:translate(-50%,-50%) scale(8)}100%{opacity:0;transform:translate(-50%,-50%) scale(9)}}
+@keyframes montageExit{0%,80%{opacity:1}100%{opacity:0}}
+#stage .custommemory{justify-content:center!important;gap:clamp(8px,2dvh,20px)!important}
+#stage .custommemory .headline{overflow-wrap:normal!important;word-break:normal!important}
+#stage .memory26 .photospread{height:35dvh!important}
+#stage .memory27 .photospread{height:40dvh!important}
+#stage .prettyphotos{max-height:43dvh}
+@media(max-width:480px){#stage .headline{max-width:100%;overflow-wrap:break-word}#stage .custommemory .headline{font-size:clamp(24px,8.5vw,42px)!important}#stage .princesscard{height:25dvh}#stage .memory29 .revealbtn{padding:7px!important}}
+@media(prefers-reduced-motion:reduce){#stage .memorywall{display:none!important}}
+</style><script>
+const montageShow=show;show=function(j){montageShow(j);const wall=stage.querySelector('.memorywall');if(!wall)return;const media=window.wrappedMedia||[];const chosen={25:2,26:11,27:9,28:6,29:13,32:3,33:4,34:9}[j];if(!media[chosen]||j===28||j===34)return;const focus=document.createElement('div');focus.className='montagefocus';focus.style.backgroundImage='url('+media[chosen]+')';wall.append(focus);};
 </script></body></html>
