@@ -130,4 +130,32 @@ else if(film){section.append(label,film,h,s)}
 else if(j===2||j===8){section.append(label,h,s);h.classList.add('bigstat');if(j===8)h.style.setProperty('font-size','clamp(42px,15vw,90px)','important');if(rv){if(j===2)rv.classList.add('statgrid');section.append(rv)}}
 else{section.append(label,h,s);if(oldPhoto)section.append(oldPhoto);if(extra)section.append(extra);if(rv)section.append(rv)}
 a.replaceChildren(section,...keep);stage.classList.add('redesign');};
-</script><style>#buildVersion{display:none;position:absolute;right:6%;top:3%;z-index:100;font:11px system-ui,sans-serif;letter-spacing:.12em;color:#f7d5e9;pointer-events:none}#stage.cover #buildVersion{display:block}</style><script>const buildVersion=document.createElement('div');buildVersion.id='buildVersion';buildVersion.textContent='V2.0 · EDITORIAL';stage.append(buildVersion);</script></body></html>
+</script><style>#buildVersion{display:none;position:absolute;right:6%;top:3%;z-index:100;font:11px system-ui,sans-serif;letter-spacing:.12em;color:#f7d5e9;pointer-events:none}#stage.cover #buildVersion{display:block}</style><script>const buildVersion=document.createElement('div');buildVersion.id='buildVersion';buildVersion.textContent='V2.1 · EDITORIAL';stage.append(buildVersion);</script><style>
+#stage.redesign{background:var(--scene-bg)!important;color:var(--scene-ink)!important}
+#stage.redesign canvas{display:block!important;opacity:.24!important;mix-blend-mode:screen;pointer-events:none}
+#stage.redesign .edition{z-index:2}
+#stage.redesign .edition .headline{color:var(--scene-accent)!important;text-shadow:0 5px 0 #0002!important}
+#stage.redesign .edition .sub,#stage.redesign .edition .eyebrow{color:var(--scene-ink)!important}
+#stage.redesign .edition .revealbtn{color:var(--scene-ink)!important;background:#ffffff12!important;border:1px solid #ffffff50!important}
+#stage.redesign .edition .revealbtn strong{color:var(--scene-ink)!important}
+#stage.redesign .edition .folio{opacity:.85}
+#stage.redesign .edition .headline,#stage.redesign .edition .photohero,#stage.redesign .edition .membership{animation:var(--scene-motion) .85s cubic-bezier(.2,.75,.2,1) both!important}
+#stage.redesign .edition .sub{animation:riseIn .65s .25s both}
+#stage.redesign .edition .reveals{animation:riseIn .7s .4s both}
+@keyframes riseIn{from{opacity:0;translate:0 35px}to{opacity:1;translate:0 0}}
+@keyframes sweepIn{from{opacity:0;translate:-110% 0;rotate:-7deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes bloomIn{from{opacity:0;scale:.45;filter:blur(8px)}to{opacity:1;scale:1;filter:blur(0)}}
+@keyframes unfoldIn{from{opacity:0;transform:perspective(600px) rotateX(-65deg)}to{opacity:1;transform:perspective(600px) rotateX(0)}}
+@keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes dropIn{from{opacity:0;translate:0 -70px;rotate:5deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@media(prefers-reduced-motion:reduce){#stage.redesign .edition *{animation:none!important}}
+</style><script>
+const colorShow=show;show=function(j){colorShow(j);if(j<2||j===49)return;const palettes=[
+['radial-gradient(ellipse at 15% 15%,#a72c81,transparent 65%),linear-gradient(145deg,#25133e,#633d9b 65%,#ec789c)','#fff1f9','#ffc0e8'],
+['radial-gradient(ellipse at 80% 10%,#f5d87c,transparent 60%),linear-gradient(155deg,#a7c779,#eaf5b6 60%,#e6b97b)','#203b22','#284c27'],
+['radial-gradient(ellipse at 20% 30%,#d34d63,transparent 60%),linear-gradient(140deg,#4a1438,#9d325f,#f3a078)','#fff4e9','#ffd4a4'],
+['radial-gradient(ellipse at 80% 20%,#536cd1,transparent 60%),linear-gradient(150deg,#151936,#593b99,#c774b5)','#fff3ff','#d5d6ff'],
+['radial-gradient(ellipse at 10% 20%,#ffb6c9,transparent 60%),linear-gradient(150deg,#f4c1d7,#b78acb,#f8d1a4)','#38132e','#571b48'],
+['radial-gradient(ellipse at 80% 10%,#44b5b1,transparent 60%),linear-gradient(140deg,#123c54,#326d85,#8270ae)','#f2ffff','#b5ffec']
+];const map={2:0,8:1,9:3,12:2,13:4,16:5,17:3,18:0,19:4,24:0,25:3,26:1,27:2,29:4,30:5,31:3,32:5,33:2,34:1};const v=palettes[map[j]??j%palettes.length];stage.style.setProperty('--scene-bg',v[0]);stage.style.setProperty('--scene-ink',v[1]);stage.style.setProperty('--scene-accent',v[2]);stage.style.setProperty('--scene-motion',['riseIn','sweepIn','bloomIn','unfoldIn','wipeIn','dropIn'][j%6]);};
+</script></body></html>
