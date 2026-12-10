@@ -92,4 +92,42 @@ const montageShow=show;show=function(j){montageShow(j);const wall=stage.querySel
 #stage .princesscard .photospread{height:100%!important;min-height:0}
 #stage .princesscard{grid-template-columns:1fr 1fr!important}
 #stage .memory29 .headline{font-size:clamp(28px,9vw,48px)!important}
-</style></body></html>
+</style><style>
+#stage:not(.cover) canvas{display:none!important}
+#stage.redesign #art{display:block!important;position:absolute!important;inset:0!important;padding:0!important;width:100%!important;height:100%!important;max-width:none!important;overflow:hidden!important}
+#stage.redesign .edition{position:absolute;inset:7% 6% 15%;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden}
+#stage.redesign .edition .headline{font-size:clamp(30px,11vw,70px)!important;line-height:.98!important;letter-spacing:-.055em!important;word-break:normal!important;overflow-wrap:normal!important;text-align:left!important;margin:0!important;width:100%!important}
+#stage.redesign .edition .eyebrow{font-size:11px!important;letter-spacing:.18em!important;text-align:left!important;margin:0!important}
+#stage.redesign .edition .sub{font-size:clamp(15px,4.5vw,23px)!important;line-height:1.3!important;text-align:left!important;margin:0!important}
+#stage.redesign .edition .reveals{width:100%!important;margin:0!important}
+#stage.redesign .edition .revealbtn{padding:12px!important;border-radius:0!important;background:transparent!important;border-bottom:1px solid currentColor!important}
+#stage.redesign .music{position:absolute!important;bottom:7%!important;left:6%!important;right:6%!important;width:auto!important}
+#stage.redesign .foot{position:absolute!important;bottom:2%!important;left:6%!important}
+#stage.redesign .progress{position:absolute!important;top:2%!important;left:6%!important;right:6%!important;width:auto!important}
+#stage.redesign .edition .folio{font-size:10px;letter-spacing:.2em;display:flex;justify-content:space-between;border-bottom:1px solid currentColor;padding-bottom:9px}
+#stage.redesign .edition .photohero{min-height:0;flex:1;display:grid;gap:5px;overflow:hidden}
+#stage.redesign .photohero img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+#stage.redesign .edition .bigstat{font-size:clamp(55px,21vw,130px)!important;white-space:nowrap!important}
+#stage.redesign .edition .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#stage.redesign .edition .statgrid button{min-width:0}
+#stage.redesign.scene-2{background:#e9a9cc!important;color:#32132b!important}
+#stage.redesign.scene-8{background:#e5edb7!important;color:#24351e!important}
+#stage.redesign.scene-19{background:#f0d5df!important;color:#401b36!important}
+#stage.redesign.scene-25{background:#322442!important;color:#fff0e9!important}
+#stage.redesign.scene-29{background:#d9b6cf!important;color:#32132b!important}
+#stage.redesign .edition .membership{border:1px solid currentColor;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+#stage.redesign .membership img{width:100%;aspect-ratio:1;object-fit:cover}
+#stage.redesign .membership b{font-size:clamp(20px,6vw,35px);line-height:1}
+#stage.redesign .edition .filmframe{flex:1;min-height:0;width:100%!important;height:auto!important;display:grid;place-items:center}
+#stage.redesign .edition .filmframe img{max-height:100%;max-width:100%;object-fit:contain}
+</style><script>
+const editorialBase=show;show=function(j){editorialBase(j);if(j<2||j===49)return;const a=art,h=a.querySelector('.headline'),s=a.querySelector('.sub'),e=a.querySelector('.eyebrow'),rv=a.querySelector('.reveals');if(!h||!s)return;const m=window.wrappedMedia||[];const keep=[a.querySelector('.music'),a.querySelector('.foot'),a.querySelector('.progress')].filter(Boolean);const film=a.querySelector('.filmframe');const extra=a.querySelector('.auxscore');const oldPhoto=a.querySelector('.photospread');const section=document.createElement('section');section.className='edition';const folio=document.createElement('div');folio.className='folio';folio.innerHTML='<span>RELATIONSHIP WRAPPED</span><span>VOL. 01 / '+String(j+1).padStart(2,'0')+'</span>';section.append(folio);const label=e||document.createElement('div');label.className='eyebrow';label.textContent=scenes[j][0];const photos=(ids,cols)=>{const p=document.createElement('div');p.className='photohero';p.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';ids.filter(id=>m[id]&&m[id].startsWith('data:image')).forEach(id=>{const im=new Image();im.src=m[id];p.append(im)});if(p.children.length)section.append(p)};
+if(j===19){photos([15,17,16],2);section.append(label,h,s);h.classList.add('bigstat')}
+else if(j===29){const card=document.createElement('div');card.className='membership';card.innerHTML='<div><small>MEMBER 001</small><br><br><b>Passenger<br>Princess</b><br><br>GAURI<br><small>VALID FOREVER</small></div>';const im=new Image();im.src=m[12]||m[13];card.append(im);section.append(card,h,s);if(rv)section.append(rv)}
+else if(j===25){photos([2,3],1);section.append(label,h,s);h.style.whiteSpace='nowrap'}
+else if([26,27,32,33].includes(j)){section.append(label);photos(({26:[6,11],27:[9],32:[2,3],33:[4]})[j],j===26||j===32?2:1);section.append(h,s)}
+else if(film){section.append(label,film,h,s)}
+else if(j===2||j===8){section.append(label,h,s);h.classList.add('bigstat');if(j===8)h.style.setProperty('font-size','clamp(42px,15vw,90px)','important');if(rv){if(j===2)rv.classList.add('statgrid');section.append(rv)}}
+else{section.append(label,h,s);if(oldPhoto)section.append(oldPhoto);if(extra)section.append(extra);if(rv)section.append(rv)}
+a.replaceChildren(section,...keep);stage.classList.add('redesign');};
+</script></body></html>
